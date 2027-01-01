@@ -30,7 +30,7 @@ Ustawienia, opis widżetów, sposób liczenia strategii i uruchomienie na własn
 
 ## Co potrafi
 
-- 26 widżetów na dowolnie układanych ekranach: wyścig, kwalifikacje, trening, strategia i analiza.
+- 31 widżetów na dowolnie układanych ekranach: wyścig, kwalifikacje, trening, strategia i analiza.
 - Komunikaty o samochodzie bezpieczeństwa, karach, zużyciu opon, deszczu i zjazdach rywali.
 - Plan postojów, prognoza pozycji po zjeździe, zapas paliwa i bilans baterii do mety.
 - Analiza każdego zakrętu: strata czasu, punkt hamowania, prędkość minimalna i wskazówka.
