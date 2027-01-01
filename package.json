@@ -1,0 +1,15 @@
+{
+  "name": "telemetria-f1-25",
+  "version": "1.0.0",
+  "description": "Drugi ekran do gry F1 25: telemetria na żywo i raport po wyścigu w przeglądarce (UDP -> SSE), bez zależności npm",
+  "type": "module",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.js",
+    "demo": "node server.js --demo",
+    "sim": "node tools/sim.js 127.0.0.1 20777",
+    "test": "node tools/test.js && node tools/test-analysis.js && node tools/test-practice.js"
+  }
+}

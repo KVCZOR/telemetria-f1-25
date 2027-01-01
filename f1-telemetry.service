@@ -1,0 +1,32 @@
+# Instalacja (na VPS, jako root):
+#   cp f1-telemetry.service /etc/systemd/system/
+#   nano /etc/systemd/system/f1-telemetry.service      # ustaw ALLOW_IPS / GAME_IPS i ścieżkę
+#   systemctl daemon-reload && systemctl enable --now f1-telemetry
+#   journalctl -u f1-telemetry -f                       # podgląd logów
+[Unit]
+Description=F1 Telemetria (UDP -> PWA)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=f1telemetry
+WorkingDirectory=/opt/f1-telemetry
+ExecStart=/usr/bin/node /opt/f1-telemetry/server.js
+# Twoje publiczne IP domowe (iPad i komputer w tej samej sieci mają to samo). Kilka adresów po przecinku.
+Environment=ALLOW_IPS=203.0.113.10
+# IP, z którego gra wysyła UDP (PC/konsola w domu; zwykle to samo co wyżej)
+Environment=GAME_IPS=203.0.113.10
+Environment=HTTP_PORT=8080
+Environment=UDP_PORT=20777
+Restart=always
+RestartSec=2
+# twarde ograniczenia
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/f1-telemetry/data
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

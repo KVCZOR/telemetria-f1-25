@@ -1,0 +1,6 @@
+# dane użytkownika: układ ekranów, raporty, nagrania, mapy torów, wgrane logo
+data/
+node_modules/
+.claude/
+.DS_Store
+Thumbs.db

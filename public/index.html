@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <title>F1 Telemetria</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="F1 Telemetria">
+  <meta name="theme-color" content="#0b0d11">
+  <meta name="color-scheme" content="dark">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header id="bar">
+      <div class="zone left">
+        <div id="pill" data-state="bad"><i></i><span id="pill-t">Łączenie…</span></div>
+        <span id="ses" class="live-only"></span>
+        <span id="flag" hidden></span>
+        <span class="edit-only edit-title">Edycja układu</span>
+      </div>
+      <nav id="tabs" class="zone mid" aria-label="Strony"></nav>
+      <div class="zone right">
+        <span id="wx" class="live-only"></span>
+        <button id="btn-summary" class="btn live-only" type="button">Raport</button>
+        <button id="btn-edit" class="btn live-only" type="button">Edytuj układ</button>
+        <button id="btn-settings" class="btn live-only" type="button">Ustawienia</button>
+        <span class="edit-only editbtns">
+          <button id="btn-add" class="btn primary" type="button">Dodaj widżet</button>
+          <button id="btn-newpage" class="btn" type="button">Nowa strona</button>
+          <button id="btn-auto" class="btn" type="button" title="Przy jakiej sesji ta strona włącza się sama">Sesja: żadna</button>
+          <button id="btn-rename" class="btn" type="button">Zmień nazwę</button>
+          <button id="btn-delpage" class="btn" type="button">Usuń stronę</button>
+          <button id="btn-done" class="btn primary" type="button">Gotowe</button>
+        </span>
+      </div>
+    </header>
+    <div id="mark" aria-hidden="true"><span></span></div>
+    <main id="grid"></main>
+  </div>
+  <div id="modal" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <header><h2 id="modal-title"></h2><button id="modal-close" class="btn" type="button">Zamknij</button></header>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+  <div id="report" hidden>
+    <header class="rp-bar">
+      <div class="rp-title"><b>Raport z sesji</b><select id="rp-pick" aria-label="Sesja"></select></div>
+      <nav id="rp-nav" class="rp-nav" aria-label="Sekcje raportu"></nav>
+      <div class="rp-actions"><button id="rp-print" class="btn" type="button">Drukuj / PDF</button><button id="rp-close" class="btn" type="button">Zamknij</button></div>
+    </header>
+    <div id="rp-body" class="rp-body"></div>
+  </div>
+  <div id="alert" role="alert" hidden><b></b><span></span><small></small><i class="life" aria-hidden="true"></i></div>
+  <div id="edge" aria-hidden="true"></div>
+  <div id="toast" role="status"></div>
+  <div id="veil"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
